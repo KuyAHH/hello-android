@@ -43,15 +43,43 @@ hello-android/
 
 Dijalankan di emulator **HelloPixel** (Android 15 / API 35, `google_apis/x86_64`).
 
+## Unduh & install
+
+Ambil APK bertanda tangan dari halaman **Releases**:
+
+**https://github.com/KuyAHH/hello-android/releases/latest**
+
+Cara install di HP:
+
+1. Unduh `app-release.apk` dari link di atas.
+2. Buka file-nya → muncul peringatan *"Install unknown apps"* → izinkan untuk browser/file manager yang kamu pakai.
+3. Klik **Install**. Ukuran hanya ~0,7 MB.
+
+> Android 7.0 (API 24) ke atas. Tidak perlu root.
+
 ## Status build
 
-Build debug sudah diverifikasi di mesin pengembangan:
+Kedua varian build sudah diverifikasi berjalan di emulator:
+
+| Varian | Perintah | Ukuran | Signing |
+|---|---|---|---|
+| Debug | `assembleDebug` | 9,0 MB | debug key |
+| **Release** | `assembleRelease` | **0,68 MB** | keystore rilis (R8 + shrinkResources) |
 
 ```
-BUILD SUCCESSFUL in 4m 23s
-app/build/outputs/apk/debug/app-debug.apk  (9.0 MB)
+BUILD SUCCESSFUL in 3m 8s   (assembleRelease)
+> Task :app:minifyReleaseWithR8
+> Task :app:shrinkReleaseRes
+
 package: com.kuyahh.helloandroid  versionCode: 1  versionName: 1.0
 minSdkVersion: 24  targetSdkVersion: 35
+```
+
+Sertifikat:
+
+```
+DN: CN=KuyAHH, OU=Mobile, O=KuyAHH, L=Jakarta, ST=DKI Jakarta, C=ID
+SHA-256: 902feae0be0088352e1948d6e12a8c3a2f9680e1775d31fdd254a7653274957f
 ```
 
 ## Prasyarat
@@ -75,6 +103,8 @@ Build lewat terminal (setelah JDK + SDK siap):
 
 ```bash
 ./gradlew assembleDebug        # APK debug
+./gradlew assembleRelease      # APK release bertanda tangan (butuh keystore.properties)
+./gradlew bundleRelease        # AAB untuk Play Store
 ./gradlew test                 # unit test
 ./gradlew lint                 # pemeriksaan kode
 ```
@@ -95,6 +125,43 @@ git add .
 git commit -m "pesan perubahan"
 git pull
 git push
+```
+
+## Rilis & signing
+
+Signing dikonfigurasi lewat `keystore.properties` di root proyek (tidak di-commit):
+
+```properties
+storeFile=C:/Users/ThinkPad/.android-keystores/hello-android-release.jks
+storePassword=<rahasia>
+keyAlias=hello-android
+keyPassword=<rahasia>
+```
+
+`app/build.gradle.kts` membaca file itu secara opsional — kalau tidak ada,
+build tetap jalan tapi menghasilkan APK **unsigned** (`app-release-unsigned.apk`).
+
+⚠️ **Keystore = identitas aplikasi.** Kalau hilang atau tidak dicadangkan,
+aplikasi tidak bisa di-update lagi di Play Store. Simpan file `.jks` + password
+di dua tempat terpisah (password manager + backup offline).
+
+### Menaikkan versi untuk rilis berikutnya
+
+Edit `app/build.gradle.kts`:
+
+```kotlin
+versionCode = 2          // WAJIB naik setiap rilis
+versionName = "1.1"      // bebas, tampil ke pengguna
+```
+
+Lalu buat tag dan release baru:
+
+```bash
+git commit -am "release: v1.1"
+git tag v1.1
+git push origin main --tags
+gh release create v1.1 app/build/outputs/apk/release/app-release.apk \
+  --title "HelloAndroid v1.1" --notes "Catatan perubahan..."
 ```
 
 ## Catatan keamanan
