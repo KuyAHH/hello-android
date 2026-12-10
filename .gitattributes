@@ -1,0 +1,16 @@
+* text=auto eol=lf
+
+# Skrip shell harus tetap LF agar bisa dieksekusi
+gradlew text eol=lf
+*.sh text eol=lf
+
+# Skrip Windows pakai CRLF
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# Biner
+*.jar binary
+*.png binary
+*.jpg binary
+*.webp binary
+*.so binary
