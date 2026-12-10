@@ -37,6 +37,12 @@ hello-android/
 └── .gitattributes
 ```
 
+## Tampilan
+
+![Screenshot aplikasi](docs/screenshot.png)
+
+Dijalankan di emulator **HelloPixel** (Android 15 / API 35, `google_apis/x86_64`).
+
 ## Status build
 
 Build debug sudah diverifikasi di mesin pengembangan:
