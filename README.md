@@ -37,13 +37,26 @@ hello-android/
 └── .gitattributes
 ```
 
+## Status build
+
+Build debug sudah diverifikasi di mesin pengembangan:
+
+```
+BUILD SUCCESSFUL in 4m 23s
+app/build/outputs/apk/debug/app-debug.apk  (9.0 MB)
+package: com.kuyahh.helloandroid  versionCode: 1  versionName: 1.0
+minSdkVersion: 24  targetSdkVersion: 35
+```
+
 ## Prasyarat
 
-Proyek ini **belum bisa di-build** di mesin ini karena toolchain belum terpasang:
+- [x] **JDK 17** — `C:\Users\ThinkPad\tools\jdk-17.0.21.1+2` (`JAVA_HOME`)
+- [x] **Android Studio** `2026.2.3.6` — `C:\Program Files\Android\Android Studio`
+- [x] **Android SDK** — `C:\Users\ThinkPad\AppData\Local\Android\Sdk`
+      (platform `android-35`, `build-tools 35.0.0` & `34.0.0`, `platform-tools`)
 
-- [ ] **JDK 17** — `winget install --id Microsoft.OpenJDK.17 -e`
-- [ ] **Android Studio** — `winget install --id Google.AndroidStudio -e`
-- [ ] **Android SDK** (Platform 35 + Build-Tools) — otomatis lewat Setup Wizard Android Studio
+Kalau proyek di-clone di komputer lain, ulangi pemasangan di atas lalu buat
+`local.properties` berisi `sdk.dir`.
 
 ## Cara menjalankan
 
